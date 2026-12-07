@@ -1,0 +1,11 @@
+pipeline,drift,rep,repaired,detect_s,repair_s,operator_actions,errors,probes,still_drifted_after_window,window_s,rerun_s,errors_through_rerun,probes_through_rerun
+gitops_selfheal,D2,1,True,0.432,1.562,0,0,6,,,,,
+gitops_selfheal,D2,2,True,0.379,1.591,0,0,7,,,,,
+gitops_selfheal,D2,3,True,0.395,1.551,0,0,6,,,,,
+gitops_selfheal,D2,4,True,0.292,1.667,0,0,4,,,,,
+gitops_selfheal,D2,5,True,0.353,1.563,0,0,4,,,,,
+gated_manual,D2,1,False,,,1,355,528,True,30,3.75,448,665
+gated_manual,D2,2,False,,,1,375,530,True,30,3.96,474,671
+gated_manual,D2,3,False,,,1,383,532,True,30,4.011,475,672
+gated_manual,D2,4,False,,,1,370,534,True,30,4.448,449,682
+gated_manual,D2,5,False,,,1,371,532,True,30,4.742,487,683

@@ -1,0 +1,12 @@
+torch
+torchvision
+onnx
+onnxruntime
+numpy
+pandas
+scipy
+matplotlib
+requests
+fastapi
+uvicorn
+pillow

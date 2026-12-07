@@ -1,0 +1,17 @@
+poll_s,run,model,ok,total_s
+10,1,cifar10_resnet18,True,19.773
+10,2,pathmnist_mobilenetv3,True,9.39
+10,3,pathmnist_resnet18,True,18.675
+10,4,gtsrb_mobilenetv3,True,19.648
+10,5,gtsrb_resnet18,True,18.98
+10,6,cifar10_mobilenetv3,True,9.308
+10,7,cifar10_resnet18,True,19.52
+10,8,pathmnist_mobilenetv3,True,19.908
+30,1,cifar10_resnet18,True,60.51
+30,2,pathmnist_mobilenetv3,True,29.864
+30,3,pathmnist_resnet18,True,29.139
+30,4,gtsrb_mobilenetv3,True,29.674
+30,5,gtsrb_resnet18,True,29.041
+30,6,cifar10_mobilenetv3,True,29.817
+30,7,cifar10_resnet18,True,29.454
+30,8,pathmnist_mobilenetv3,True,29.915

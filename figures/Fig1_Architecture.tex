@@ -1,0 +1,70 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\definecolor{chk}{RGB}{214,234,214}
+\definecolor{git}{RGB}{220,228,242}
+\definecolor{lane}{RGB}{245,245,245}
+\begin{document}
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw, rounded corners=1.5pt, align=center, minimum height=6mm, text width=19mm, inner sep=1.5pt, fill=white},
+  ck/.style={box, fill=chk},
+  gt/.style={box, fill=git},
+  ar/.style={-{Stealth[length=1.5mm]}, thick},
+  hd/.style={font=\scriptsize\bfseries, align=center},
+  nt/.style={font=\tiny\itshape, align=center}]
+
+% column x positions
+\def\xa{0}\def\xb{24mm}\def\xc{48mm}
+
+% headers
+\node[hd] at (\xa,0) {Manual};
+\node[hd] at (\xb,0) {Gated manual};
+\node[hd] at (\xc,0) {GitOps};
+
+% Manual
+\node[box] (m1) at (\xa,-10mm)  {build, push};
+\node[box] (m2) at (\xa,-20mm) {stop $v_0$};
+\node[box] (m3) at (\xa,-30mm) {run $v_1$};
+\draw[ar] (m1)--(m2); \draw[ar] (m2)--(m3);
+\node[nt] at (\xa,-3mm) {no checks, in-place};
+
+% Gated manual
+\node[ck] (g1) at (\xb,-10mm)  {unit, acc, smoke};
+\node[box] (g2) at (\xb,-20mm) {build, push};
+\node[box] (g3) at (\xb,-30mm) {run $v_1$ beside $v_0$};
+\node[ck] (g4) at (\xb,-40mm) {health, switch};
+\draw[ar] (g1)--(g2); \draw[ar] (g2)--(g3); \draw[ar] (g3)--(g4);
+\node[nt] at (\xb,-3mm) {script, blue/green};
+
+% GitOps
+\node[gt] (o1) at (\xc,-10mm)  {App repo (commit)};
+\node[ck] (o2) at (\xc,-20mm) {CI runner\\unit, acc, smoke, push};
+\node[gt] (o3) at (\xc,-30mm) {Deploy repo (tag)};
+\node[ck] (o4) at (\xc,-40mm) {Reconciler\\health, switch};
+\draw[ar] (o1)--node[right,font=\tiny]{poll}(o2); \draw[ar] (o2)--(o3); \draw[ar] (o3)--node[right,font=\tiny]{poll}(o4);
+\node[nt] at (\xc,-3mm) {Git, polling, blue/green};
+
+% shared serving
+\node[box, text width=14mm] (reg) at (\xa,-57mm) {Registry};
+\node[box, text width=14mm] (lb)  at (\xb,-57mm) {nginx LB};
+\node[box, text width=6mm] (v0) at ($(\xc,-57mm)+(-5mm,0)$) {$v_0$};
+\node[box, text width=6mm, fill=chk] (v1) at ($(\xc,-57mm)+(5mm,0)$) {$v_1$};
+\node[box, text width=22mm, font=\tiny] (pr) at (\xb,-66mm) {Prober, health every 50 ms};
+\draw[ar] (lb)--(v0);
+
+\draw[ar] (lb.north east) to[bend left=25] (v1.north);
+\draw[ar,dashed] (pr)--(lb);
+
+\begin{scope}[on background layer]
+\node[draw, dashed, rounded corners, fill=lane, fit=(reg)(lb)(v0)(v1)(pr), inner sep=1.8mm] (sh) {};
+\end{scope}
+\node[font=\tiny\bfseries, anchor=north] at (sh.south) {Shared registry and serving};
+
+% into shared
+\draw[ar] (m3.south) -- (m3.south |- sh.north);
+\draw[ar] (g4.south) -- (g4.south |- sh.north);
+\draw[ar] (o4.south) -- (o4.south |- sh.north);
+\end{tikzpicture}
+\end{document}

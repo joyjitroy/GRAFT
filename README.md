@@ -2,6 +2,13 @@
 
 Code, raw measurements and aggregated results for the study of manual, gated manual and GitOps-style deployment of ONNX vision services.
 
+## Figures
+![Architecture](figures/Fig1_Architecture.png)
+
+![Deployment time by stage](figures/Fig2_Deployment_Time_by_Stage.png)
+
+![Polling cost and serving throughput](figures/Fig3_Polling_Serving.png)
+
 ## Contents
 - `train/` trains 3 datasets x 2 architectures and exports ONNX models.
 - `service/` FastAPI and ONNX Runtime inference service and Dockerfile.
@@ -10,7 +17,7 @@ Code, raw measurements and aggregated results for the study of manual, gated man
 - `gitops/` polling CI runner and pull-based reconciler.
 - `bench/` test harness, test runner and aggregation script.
 - `results/` raw CSVs, aggregated tables (`summary.md`), the scaling figure and drift attribution diagnostics (`diag_D2_attribution.csv`, from `bench/d2_diag.py`).
-- `figures/` scripts and outputs for the paper figures.
+- `figures/` paper figures (architecture, deployment time by stage, polling cost and serving throughput) and the scripts that draw them.
 - `results_v1/` earlier three-repetition fault results, kept for reference.
 
 ## Experiments
